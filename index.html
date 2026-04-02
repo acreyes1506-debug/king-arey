@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission Control Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">MISSION CONTROL</span>
+      </div>
+      <div class="status-badge">
+        <span class="pulse"></span>
+        SYSTEM ONLINE
+      </div>
+    </div>
+    <div class="header-center">
+      <div class="clock" id="clock">00:00:00</div>
+      <div class="date" id="date">Loading...</div>
+    </div>
+    <div class="header-right">
+      <button class="btn-icon" title="Notifications" onclick="toggleNotifications()">
+        🔔
+        <span class="badge" id="notif-badge">3</span>
+      </button>
+      <button class="btn-icon" title="Settings">⚙️</button>
+      <div class="user-avatar">KA</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <nav class="nav">
+        <a class="nav-item active" href="#overview">
+          <span class="nav-icon">🏠</span>
+          <span>Overview</span>
+        </a>
+        <a class="nav-item" href="#projects">
+          <span class="nav-icon">🤖</span>
+          <span>Bots</span>
+        </a>
+        <a class="nav-item" href="#tasks">
+          <span class="nav-icon">📋</span>
+          <span>Tasks</span>
+        </a>
+        <a class="nav-item" href="#api">
+          <span class="nav-icon">📊</span>
+          <span>API Usage</span>
+        </a>
+        <a class="nav-item" href="#schedules">
+          <span class="nav-icon">⏰</span>
+          <span>Schedules</span>
+        </a>
+        <a class="nav-item" href="#logs">
+          <span class="nav-icon">📝</span>
+          <span>Logs</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="system-health">
+          <div class="health-title">System Health</div>
+          <div class="health-bar">
+            <div class="health-fill" style="width: 92%"></div>
+          </div>
+          <div class="health-label">92% Optimal</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- STATS ROW -->
+      <section class="stats-row" id="overview">
+        <div class="stat-card">
+          <div class="stat-icon bot">🤖</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-bots">7</div>
+            <div class="stat-label">Active Bots</div>
+          </div>
+          <div class="stat-trend up">▲ 2</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon tasks">✅</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-tasks">1,284</div>
+            <div class="stat-label">Tasks Completed</div>
+          </div>
+          <div class="stat-trend up">▲ 143</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon api">⚡</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-api">48.2K</div>
+            <div class="stat-label">API Calls Today</div>
+          </div>
+          <div class="stat-trend warn">▲ 5.1K</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon cost">💰</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-cost">$12.40</div>
+            <div class="stat-label">API Spend Today</div>
+          </div>
+          <div class="stat-trend warn">▲ $1.80</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon uptime">🟢</div>
+          <div class="stat-info">
+            <div class="stat-value">99.8%</div>
+            <div class="stat-label">Uptime</div>
+          </div>
+          <div class="stat-trend up">Stable</div>
+        </div>
+      </section>
+
+      <!-- PROJECTS + ACTIVITY -->
+      <div class="middle-row">
+        <!-- ACTIVE PROJECTS -->
+        <section class="card projects-card" id="projects">
+          <div class="card-header">
+            <h2 class="card-title">🤖 Active Bot Projects</h2>
+            <button class="btn-small" onclick="addProject()">+ Add Bot</button>
+          </div>
+          <div class="projects-grid" id="projects-grid">
+            <!-- Dynamically generated -->
+          </div>
+        </section>
+
+        <!-- ACTIVITY FEED -->
+        <section class="card activity-card">
+          <div class="card-header">
+            <h2 class="card-title">⚡ Live Activity</h2>
+            <span class="live-badge">LIVE</span>
+          </div>
+          <ul class="activity-list" id="activity-list">
+            <!-- Dynamically generated -->
+          </ul>
+        </section>
+      </div>
+
+      <!-- TASK QUEUE -->
+      <section class="card" id="tasks">
+        <div class="card-header">
+          <h2 class="card-title">📋 Task Queue</h2>
+          <div class="card-actions">
+            <button class="btn-small" onclick="clearCompleted()">Clear Done</button>
+            <button class="btn-small accent" onclick="addTask()">+ New Task</button>
+          </div>
+        </div>
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>Task ID</th>
+              <th>Description</th>
+              <th>Bot</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Progress</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="task-tbody">
+            <!-- Dynamically generated -->
+          </tbody>
+        </table>
+      </section>
+
+      <!-- API USAGE + BANDWIDTH -->
+      <div class="bottom-row" id="api">
+        <section class="card chart-card">
+          <div class="card-header">
+            <h2 class="card-title">📊 API Usage (Last 24h)</h2>
+            <select class="select-sm" id="api-model-filter" onchange="renderApiChart()">
+              <option value="all">All Models</option>
+              <option value="gpt4">GPT-4</option>
+              <option value="gpt35">GPT-3.5</option>
+              <option value="claude">Claude</option>
+            </select>
+          </div>
+          <div class="chart-area">
+            <canvas id="apiChart" height="200"></canvas>
+          </div>
+        </section>
+
+        <section class="card cost-breakdown-card">
+          <div class="card-header">
+            <h2 class="card-title">💰 Cost Breakdown</h2>
+          </div>
+          <div class="cost-list" id="cost-list">
+            <!-- Dynamically generated -->
+          </div>
+          <div class="cost-total">
+            <span>Monthly Estimate</span>
+            <span class="cost-total-value" id="monthly-estimate">$372.00</span>
+          </div>
+        </section>
+
+        <section class="card schedule-card" id="schedules">
+          <div class="card-header">
+            <h2 class="card-title">⏰ Cron Schedules</h2>
+          </div>
+          <ul class="schedule-list" id="schedule-list">
+            <!-- Dynamically generated -->
+          </ul>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- NOTIFICATION PANEL -->
+  <div class="notif-panel" id="notif-panel" style="display:none;">
+    <div class="notif-header">
+      <h3>Notifications</h3>
+      <button onclick="toggleNotifications()">✕</button>
+    </div>
+    <ul class="notif-list" id="notif-list"></ul>
+  </div>
+
+  <!-- ADD TASK MODAL -->
+  <div class="modal-overlay" id="task-modal" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add New Task</h3>
+        <button onclick="closeModal('task-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <label>Description
+          <input type="text" id="new-task-desc" placeholder="Task description..." />
+        </label>
+        <label>Assign Bot
+          <select id="new-task-bot">
+            <option>TweetBot</option>
+            <option>SEO Bot</option>
+            <option>PDF Reader</option>
+            <option>Deploy Bot</option>
+            <option>Analytics Bot</option>
+          </select>
+        </label>
+        <label>Priority
+          <select id="new-task-priority">
+            <option value="high">🔴 High</option>
+            <option value="med">🟡 Medium</option>
+            <option value="low">🟢 Low</option>
+          </select>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-outline" onclick="closeModal('task-modal')">Cancel</button>
+        <button class="btn-accent" onclick="submitTask()">Add Task</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
